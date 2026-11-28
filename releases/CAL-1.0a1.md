@@ -19,7 +19,7 @@
 2.9. **Note:** commit `93223c8` carries, besides its stated kernel change, the whole first version of the page, the documents and the tools (they were added to it by the commit script); its message names only the kernel change.
 
 ## 3. State
-1. **Kernel:** written and tested (57 tests, in a kernel cut off from the Cloud, with an in-memory store); **not yet deployed**: it goes live when the owner evaluates `kernel/ff_ccncalendarkernel.nb`.
+1. **Kernel:** tested (57 tests, in a kernel cut off from the Cloud, with an in-memory store), and **deployed on 28 November 2026 at 14:33 UTC** at the owner's word, from the owner's Mac (Wolfram 15.0, a fresh session), from commit `0f1f932`: https://www.wolframcloud.com/obj/ccn2/CCNCalendarKernel, a new object (nothing overwritten). Checked live: `ping` (version `CCNCalendarKernel CAL 1.0a1 · 2026-11-28 14:18 UTC`, storage true, registration open), `info`, `ops.list` (49), an unknown operation refused, and `Access-Control-Allow-Origin: *` for the page. No account or calendar has been created yet, so no data objects exist under `CCNCalendar/`.
 2. **Page:** tested in headless Chrome at desktop, tablet and phone sizes, light and dark, on this device only and against a stand-in for the kernel; `node tests/recur.test.mjs` passes. Not yet tried on physical phones, nor against the deployed kernel.
 3. **GitHub Pages:** to be switched on by the owner.
 
