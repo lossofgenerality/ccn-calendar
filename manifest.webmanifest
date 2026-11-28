@@ -1,0 +1,29 @@
+{
+  "name": "CCN Calendar",
+  "short_name": "Calendar",
+  "description": "Calendars for yourself and for teams, on every device. © Computational Classnotes · CC BY-NC-SA 4.0",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#17202b",
+  "lang": "en-GB",
+  "categories": ["productivity", "business"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Today", "url": "./#/day/today", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Agenda", "url": "./#/agenda/today", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "docs/screenshots/desktop-week.png", "sizes": "1440x900", "type": "image/png", "form_factor": "wide", "label": "The week view" },
+    { "src": "docs/screenshots/phone-3day.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Three days on a phone" }
+  ]
+}

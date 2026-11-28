@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CCN Calendar · User guide</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;color:#17202b;max-width:900px;margin:0 auto;padding:24px 20px 60px}
+  h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif}h2{border-bottom:3px solid #fa8f2b;padding-bottom:4px;margin-top:2em}
+  img{max-width:100%;border:1px solid #e1e4ea;border-radius:10px}table{border-collapse:collapse}td,th{border:1px solid #e1e4ea;padding:4px 8px;vertical-align:top}
+  code{background:#f6f7f9;padding:1px 4px;border-radius:4px}pre{background:#f6f7f9;padding:10px;border-radius:8px;overflow:auto}a{color:#a35206}
+  .brand{display:flex;gap:10px;align-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:700}.brand b{background:#fa8f2b;border-radius:8px;padding:6px 7px;font-size:13px}.brand span em{font-style:normal;color:#a35206}
+  @font-face{font-family:"IBM Plex Sans";src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2)}@font-face{font-family:"IBM Plex Sans";font-weight:600;src:url(../fonts/ibm-plex-sans-latin-600-normal.woff2)}
+  @font-face{font-family:"Bricolage Grotesque";font-weight:700;src:url(../fonts/bricolage-grotesque-latin-700-normal.woff2)}
+  @media(max-width:600px){table img{min-width:70px}}</style>
+</head>
+<body>
+<div class="brand"><b>CCN</b><span>Computational <em>Classnotes</em></span></div>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#ccn-calendar-user-guide"
+id="toc-ccn-calendar-user-guide">CCN Calendar · User guide</a>
+<ul>
+<li><a href="#starting" id="toc-starting">1. Starting</a></li>
+<li><a href="#the-screen" id="toc-the-screen">2. The screen</a></li>
+<li><a href="#the-views" id="toc-the-views">3. The views</a></li>
+<li><a href="#events" id="toc-events">4. Events</a></li>
+<li><a href="#repeating-events" id="toc-repeating-events">5. Repeating
+events</a></li>
+<li><a href="#calendars" id="toc-calendars">6. Calendars</a></li>
+<li><a href="#sharing-a-calendar" id="toc-sharing-a-calendar">7. Sharing
+a calendar</a></li>
+<li><a href="#teams" id="toc-teams">8. Teams</a></li>
+<li><a href="#finding-a-time" id="toc-finding-a-time">9. Finding a
+time</a></li>
+<li><a href="#importing-and-exporting"
+id="toc-importing-and-exporting">10. Importing and exporting</a></li>
+<li><a href="#settings-and-account" id="toc-settings-and-account">11.
+Settings and account</a></li>
+<li><a href="#on-phones-and-tablets" id="toc-on-phones-and-tablets">12.
+On phones and tablets</a></li>
+<li><a href="#reminders-and-notifications"
+id="toc-reminders-and-notifications">13. Reminders and
+notifications</a></li>
+<li><a href="#invitations-and-the-inbox"
+id="toc-invitations-and-the-inbox">14. Invitations and the
+inbox</a></li>
+<li><a href="#searching-and-the-keyboard"
+id="toc-searching-and-the-keyboard">15. Searching and the
+keyboard</a></li>
+<li><a href="#offline" id="toc-offline">16. Offline</a></li>
+<li><a href="#dark-theme" id="toc-dark-theme">17. Dark theme</a></li>
+<li><a href="#privacy" id="toc-privacy">18. Privacy</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="ccn-calendar-user-guide">CCN Calendar · User guide</h1>
+<p><em>Release CAL 1.0a1 · last updated 28 November 2026, 15:00
+UTC</em></p>
+<p>CCN Calendar keeps calendars for yourself and for teams, in any
+browser and on any phone, tablet or computer. This guide shows every
+part of it. The pictures show invented people at
+<code>example.org</code>.</p>
+<h2 id="starting">1. Starting</h2>
+<figure>
+<img src="screenshots/desktop-signin.png" alt="Signing in" />
+<figcaption aria-hidden="true">Signing in</figcaption>
+</figure>
+<ol type="1">
+<li><strong>Open CCN Calendar</strong> at its address (for CCN,
+<code>https://lossofgenerality.github.io/ccn-calendar/</code>).</li>
+<li><strong>Choose how to use it:</strong> 2.1. <strong>Create
+account:</strong> your name, email address and a password of at least 10
+characters. Your calendars are then kept in the cloud and appear on
+every device where you sign in. Some installations ask for a sign-up
+code as well. 2.2. <strong>Sign in:</strong> with the same email and
+password on any other device. 2.3. <strong>Use on this device only,
+without an account:</strong> calendars are kept in this browser alone.
+Nothing leaves the device; teams, sharing, invitations and free/busy are
+not available. You can move these calendars to an account later (section
+11.4).</li>
+<li><strong>Install it as an app</strong> (optional; section 12): it
+then opens in its own window, from the home screen or the dock, and
+works offline.</li>
+</ol>
+<h2 id="the-screen">2. The screen</h2>
+<figure>
+<img src="screenshots/desktop-week.png" alt="The week view" />
+<figcaption aria-hidden="true">The week view</figcaption>
+</figure>
+<ol type="1">
+<li><strong>Top bar,</strong> left to right: the menu (on phones),
+<strong>Today</strong>, the previous and next arrows, the period shown,
+<strong>Search</strong>, the <strong>view</strong> (Day, 3 days, Week,
+Month, Year, Agenda), the synchronisation state, the
+<strong>inbox</strong> bell (with the number of unread items), and your
+initial, which opens the <strong>account menu</strong>.</li>
+<li><strong>Side panel:</strong> <strong>＋ Create</strong>, the small
+month (a dot marks days with events; a click opens that day), and your
+calendars, grouped as <em>My calendars</em>, <em>Shared with me</em>,
+one group per <strong>team</strong>, and <em>Invitations</em>. Tick or
+untick a calendar to show or hide it.</li>
+<li><strong>The footer</strong> shows the release (<strong>CAL
+1.0a1</strong>), the build and when the app was last updated, with links
+to this guide and the privacy notice.</li>
+<li><strong>The synchronisation state:</strong> nothing when all is up
+to date; ⟳ while synchronising; <strong>Offline</strong> when the
+service cannot be reached; “<em>n</em> to send” when changes made
+offline wait to be sent.</li>
+</ol>
+<h2 id="the-views">3. The views</h2>
+<ol type="1">
+<li><p><strong>Week</strong> (above) and <strong>3 days</strong>: the
+hours run downwards; the shaded hours are outside your working hours
+(Settings, 11.1); the red line is the present moment. All-day and
+multi-day events run across the top.</p></li>
+<li><p><strong>Day:</strong></p>
+<figure>
+<img src="screenshots/desktop-day.png" alt="The day view" />
+<figcaption aria-hidden="true">The day view</figcaption>
+</figure></li>
+<li><p><strong>Month:</strong> up to four events a day (“+2 more” opens
+the day); all-day events are coloured bars.</p>
+<figure>
+<img src="screenshots/desktop-month.png" alt="The month view" />
+<figcaption aria-hidden="true">The month view</figcaption>
+</figure></li>
+<li><p><strong>Year:</strong> the darker a day, the more events it has;
+a click opens it, a month’s name opens that month.</p>
+<figure>
+<img src="screenshots/desktop-year.png" alt="The year view" />
+<figcaption aria-hidden="true">The year view</figcaption>
+</figure></li>
+<li><p><strong>Agenda:</strong> a list of what is coming, day by day;
+<strong>Show 30 more days</strong> goes further.</p>
+<figure>
+<img src="screenshots/desktop-agenda.png" alt="The agenda" />
+<figcaption aria-hidden="true">The agenda</figcaption>
+</figure></li>
+<li><p><strong>Moving about:</strong> <strong>Today</strong>, the
+arrows, a day in the small month, or a day’s number at the top of a
+column. The address in the browser always names the view and the day
+(for example <code>#/week/2026-12-02</code>), so it can be
+bookmarked.</p></li>
+</ol>
+<h2 id="events">4. Events</h2>
+<ol type="1">
+<li><p><strong>Creating an event:</strong> 1.1. <strong>＋
+Create</strong> (on phones, the round <strong>＋</strong> button), or
+the key <strong>c</strong>. 1.2. <strong>Drag</strong> down an empty
+part of the day or week view to choose the time; a single click makes an
+event of the default length (Settings). 1.3.
+<strong>Double-click</strong> a day in the month view, or the all-day
+row.</p></li>
+<li><p><strong>The editor:</strong></p>
+<figure>
+<img src="screenshots/desktop-event-editor.png"
+alt="The event editor" />
+<figcaption aria-hidden="true">The event editor</figcaption>
+</figure>
+<p>2.1. <strong>Title</strong>, <strong>All day</strong>, <strong>Time
+zone</strong> (the event keeps its own zone; you see it in yours),
+<strong>Starts</strong> and <strong>Ends</strong>. Moving the start
+keeps the length. 2.2. <strong>Repeat</strong> (section 5). 2.3.
+<strong>Calendar</strong>, <strong>Location</strong>,
+<strong>Description</strong> (web addresses become links). 2.4.
+<strong>Guests</strong> (with an account only): email addresses,
+separated by commas. Guests who have an account receive an invitation in
+their inbox and can answer. <strong>Find a time with the guests</strong>
+opens section 9. 2.5. <strong>Reminders:</strong> as many as you like,
+from “at the start” to “1 week before”. 2.6. <strong>Show as</strong>
+busy or free (what free/busy reports), <strong>Visibility</strong>
+(<em>private</em> shows only “Busy” to anyone who may not edit the
+calendar), <strong>Status</strong> (confirmed, tentative — drawn striped
+— or cancelled — struck through), and <strong>Colour</strong> (or the
+calendar’s own).</p></li>
+<li><p><strong>Opening an event</strong> shows its details; from there,
+<strong>Edit</strong>, <strong>Duplicate</strong>,
+<strong>Delete</strong> and <strong>Export</strong> (a <code>.ics</code>
+file of that event).</p>
+<figure>
+<img src="screenshots/desktop-event-details.png"
+alt="An event’s details" />
+<figcaption aria-hidden="true">An event’s details</figcaption>
+</figure></li>
+<li><p><strong>Moving and resizing:</strong> drag an event to another
+time or day; drag its lower edge to change its end. In the month view,
+drag an event to another day. A repeating event asks which occurrences
+to change (section 5.3).</p></li>
+<li><p><strong>Deleting</strong> offers <strong>Undo</strong> for a
+moment afterwards.</p></li>
+</ol>
+<h2 id="repeating-events">5. Repeating events</h2>
+<figure>
+<img src="screenshots/desktop-new-repeating-event.png"
+alt="A new weekly event" />
+<figcaption aria-hidden="true">A new weekly event</figcaption>
+</figure>
+<ol type="1">
+<li><strong>Repeat</strong> daily, weekly, monthly or yearly,
+<strong>every</strong> 1 to 999 days, weeks, months or years: 1.1.
+<strong>weekly</strong> on chosen days (for example Monday to Friday);
+1.2. <strong>monthly</strong> on the same day of the month, or on the
+same weekday of the month (“the second Tuesday”, “the last Friday”);
+1.3. <strong>yearly</strong> on the same date. A date that a month lacks
+(the 31st, or 29 February) is skipped in that month or year.</li>
+<li><strong>Ends</strong> never, on a date, or after a number of times.
+The sentence under the choices says the rule in words.</li>
+<li><strong>Changing or deleting one occurrence</strong> asks: 3.1.
+<strong>This event:</strong> only that occurrence changes (it becomes a
+changed occurrence of the series) or disappears; 3.2. <strong>This and
+following events:</strong> the series is split there: the earlier part
+ends the day before, and the change applies from that occurrence on;
+3.3. <strong>All events:</strong> the whole series changes; a move of
+this occurrence moves every one by the same amount.</li>
+<li><strong>Times across summer time:</strong> a 10:00 meeting stays at
+10:00 in its own zone when the clocks change.</li>
+</ol>
+<h2 id="calendars">6. Calendars</h2>
+<ol type="1">
+<li><p><strong>A new calendar:</strong> the <strong>＋</strong> beside
+<em>My calendars</em>, or the account menu › <strong>New
+calendar</strong>: a name, a colour, a description and a time zone; with
+an account, it may belong to a team (section 8).</p></li>
+<li><p><strong>A calendar’s menu</strong> (<strong>⋯</strong>):</p>
+<figure>
+<img src="screenshots/desktop-calendar-menu.png"
+alt="A calendar’s menu" />
+<figcaption aria-hidden="true">A calendar’s menu</figcaption>
+</figure>
+<p>2.1. <strong>Show only this calendar</strong>; 2.2. <strong>Settings
+and sharing</strong> (owners and managers); 2.3. <strong>Export as
+.ics</strong> (for any other calendar application); 2.4. <strong>Import
+.ics into it</strong> (section 10); 2.5. <strong>Remove from my
+list</strong> (a calendar shared with you); 2.6.
+<strong>Archive:</strong> hides it for everyone; nothing is deleted, and
+<strong>Settings › Archived calendars › Restore</strong> brings it
+back.</p></li>
+</ol>
+<h2 id="sharing-a-calendar">7. Sharing a calendar</h2>
+<figure>
+<img src="screenshots/desktop-calendar-sharing.png"
+alt="Settings and sharing of a calendar" />
+<figcaption aria-hidden="true">Settings and sharing of a
+calendar</figcaption>
+</figure>
+<ol type="1">
+<li><strong>Share</strong> with an email address, at one of four levels:
+1.1. <strong>See only free/busy:</strong> times, shown as “Busy”,
+nothing else; 1.2. <strong>See all details</strong> (private events
+still show only as “Busy”); 1.3. <strong>Make changes</strong> to
+events; 1.4. <strong>Make changes and manage sharing.</strong></li>
+<li><strong>Someone without an account yet</strong> is listed as such;
+the calendar appears for them when they create an account with that
+address.</li>
+<li><strong>✕</strong> withdraws a person’s access.</li>
+<li><strong>Subscription address (iCalendar):</strong> a secret address
+that Google Calendar, Apple Calendar, Outlook and others can subscribe
+to; <em>all details</em> or <em>busy times only</em>. It is shown once,
+when made: copy it then. <strong>Switch off</strong> ends it at
+once.</li>
+</ol>
+<h2 id="teams">8. Teams</h2>
+<figure>
+<img src="screenshots/desktop-teams.png" alt="A team" />
+<figcaption aria-hidden="true">A team</figcaption>
+</figure>
+<ol type="1">
+<li><strong>Teams</strong> (in the side panel, or the account menu)
+lists your teams; <strong>Create team</strong> makes one, of which you
+are the owner.</li>
+<li><strong>Members</strong> are owners (one), admins and members.
+Owners and admins <strong>invite</strong> by email (as member or admin),
+remove members and withdraw invitations; the owner makes members admins
+or hands the ownership over.</li>
+<li><strong>Team calendars:</strong> <strong>Add team calendar</strong>
+makes a calendar the whole team sees. In its settings, choose what
+members may do (see details, see only free/busy, make changes, or manage
+sharing); owners and admins always manage it.</li>
+<li><strong>Find a time with the team</strong> opens section 9 with
+every member filled in.</li>
+<li><strong>Leave team:</strong> an owner first hands ownership to
+another member.</li>
+</ol>
+<h2 id="finding-a-time">9. Finding a time</h2>
+<figure>
+<img src="screenshots/desktop-find-a-time.png" alt="Finding a time" />
+<figcaption aria-hidden="true">Finding a time</figcaption>
+</figure>
+<ol type="1">
+<li>Enter the people (you are filled in), the first day, how many days,
+the length of the meeting, and the hours to consider; weekends are left
+out unless ticked.</li>
+<li><strong>Find free times</strong> lists the times when everyone is
+free. Only busy times are used, never titles. People must share a team
+with you; anyone else is reported as such.</li>
+<li><strong>A time, clicked,</strong> opens a new event with the others
+as guests.</li>
+</ol>
+<h2 id="importing-and-exporting">10. Importing and exporting</h2>
+<ol type="1">
+<li><strong>Import:</strong> the account menu › <strong>Import
+.ics</strong>, or a calendar’s menu. Events, repeating rules, left-out
+occurrences, changed occurrences, guests and reminders are read;
+Outlook’s Windows zone names are understood.</li>
+<li><strong>Export:</strong> a calendar’s menu › <strong>Export as
+.ics</strong>, or one event’s <strong>Export</strong>.</li>
+<li><strong>All your data:</strong> Settings › <strong>Download all my
+data</strong> (JSON).</li>
+</ol>
+<h2 id="settings-and-account">11. Settings and account</h2>
+<figure>
+<img src="screenshots/desktop-settings.png" alt="Settings" />
+<figcaption aria-hidden="true">Settings</figcaption>
+</figure>
+<ol type="1">
+<li><strong>Time and dates:</strong> your time zone (automatic, or any
+zone), the language of dates, a 24- or 12-hour clock, the first day of
+the week (Monday, Sunday or Saturday), working hours.</li>
+<li><strong>Views:</strong> the view to open with, the theme (as the
+device, light or dark), weekends in the week view, ISO week
+numbers.</li>
+<li><strong>New events:</strong> the default length and reminder.</li>
+<li><strong>This device only → an account:</strong> <strong>Move these
+calendars to an account…</strong>, then sign in or create the account:
+the calendars are uploaded to it.</li>
+<li><strong>Security</strong> (with an account): the devices signed in,
+each of which can be signed out; <strong>Change password</strong> (every
+other device is then signed out); <strong>Sign out</strong>.</li>
+<li><strong>Erase my account:</strong> with your password, erases your
+account, every calendar you own and its events, and takes you out of
+your teams. Download your data first if you wish to keep it.</li>
+<li><strong>Advanced:</strong> the address of the calendar service, for
+another installation.</li>
+</ol>
+<h2 id="on-phones-and-tablets">12. On phones and tablets</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Three days</th>
+<th>Agenda</th>
+<th>Month</th>
+<th>The menu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="screenshots/phone-3day.png" /></td>
+<td><img src="screenshots/phone-agenda.png" /></td>
+<td><img src="screenshots/phone-month.png" /></td>
+<td><img src="screenshots/phone-menu.png" /></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>An event</th>
+<th>New event</th>
+<th>Inbox</th>
+<th>Dark</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="screenshots/phone-event-details.png" /></td>
+<td><img src="screenshots/phone-event-editor.png" /></td>
+<td><img src="screenshots/phone-inbox.png" /></td>
+<td><img src="screenshots/phone-day-dark.png" /></td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li><p><strong>On a phone</strong> the week view opens as <strong>3
+days</strong>; <strong>☰</strong> opens the side panel; the round
+<strong>＋</strong> creates an event; a tap on an empty hour makes an
+event of the default length.</p></li>
+<li><p><strong>Installing:</strong> 2.1. <strong>Android (Chrome, Edge,
+Samsung Internet):</strong> the menu › <strong>Install app</strong> (or
+<strong>Add to Home screen</strong>). 2.2. <strong>iPhone and iPad
+(Safari):</strong> <strong>Share</strong> › <strong>Add to Home
+Screen</strong>. 2.3. <strong>Windows, macOS, Linux, ChromeOS (Chrome,
+Edge):</strong> the install button in the address bar, or Settings ›
+<strong>Install the app</strong>.</p></li>
+<li><p><strong>Tablets</strong> show the full layout:</p>
+<figure>
+<img src="screenshots/tablet-week.png" alt="A tablet" />
+<figcaption aria-hidden="true">A tablet</figcaption>
+</figure></li>
+</ol>
+<h2 id="reminders-and-notifications">13. Reminders and
+notifications</h2>
+<ol type="1">
+<li><strong>Settings › Allow reminder notifications</strong> lets
+reminders appear as the device’s notifications; otherwise they appear
+inside the app.</li>
+<li>Reminders are shown while CCN Calendar is open, or installed and
+kept running. A tap on a notification opens that day.</li>
+</ol>
+<h2 id="invitations-and-the-inbox">14. Invitations and the inbox</h2>
+<figure>
+<img src="screenshots/desktop-inbox.png" alt="The inbox" />
+<figcaption aria-hidden="true">The inbox</figcaption>
+</figure>
+<ol type="1">
+<li><strong>The bell</strong> opens the inbox: invitations to events
+(answer <em>Going</em>, <em>Maybe</em> or <em>Not going</em>),
+invitations to teams (<em>Join</em> or <em>Decline</em>), calendars
+shared with you, and guests’ answers to your events.</li>
+<li><strong>Events you are invited to</strong> appear in your calendar,
+under <em>Invitations</em> (dashed outline); open one to answer.</li>
+</ol>
+<h2 id="searching-and-the-keyboard">15. Searching and the keyboard</h2>
+<ol type="1">
+<li><p><strong>Search</strong> (or the key <strong>/</strong>) looks
+through titles, descriptions and places; a result opens its day.</p>
+<figure>
+<img src="screenshots/desktop-search.png" alt="Searching" />
+<figcaption aria-hidden="true">Searching</figcaption>
+</figure></li>
+<li><p><strong>Keys:</strong> <strong>t</strong> today;
+<strong>←</strong>/<strong>→</strong> (or
+<strong>k</strong>/<strong>j</strong>) previous and next;
+<strong>d</strong> day; <strong>x</strong> 3 days; <strong>w</strong>
+week; <strong>m</strong> month; <strong>y</strong> year;
+<strong>a</strong> agenda; <strong>c</strong> create; <strong>/</strong>
+search; <strong>r</strong> synchronise now; <strong>Esc</strong> close;
+<strong>?</strong> the list.</p></li>
+</ol>
+<h2 id="offline">16. Offline</h2>
+<ol type="1">
+<li>The app opens and shows your calendars without a connection, as last
+synchronised.</li>
+<li>Changes made offline are kept and sent when the connection returns;
+the top bar says how many are waiting. If someone else changed the same
+event meanwhile, their version is kept and you are told.</li>
+</ol>
+<h2 id="dark-theme">17. Dark theme</h2>
+<figure>
+<img src="screenshots/desktop-week-dark.png" alt="The week, dark" />
+<figcaption aria-hidden="true">The week, dark</figcaption>
+</figure>
+<h2 id="privacy">18. Privacy</h2>
+<ol type="1">
+<li>The <a href="../privacy.html">privacy notice</a> says what is kept,
+where and for how long, and how to use your rights. In short: no
+tracking, no advertising, no third-party scripts or fonts; calendars of
+an account are kept privately in the Wolfram Cloud; calendars on “this
+device only” never leave the device.</li>
+</ol>
+<hr />
+<p>© Computational Classnotes · CC BY-NC-SA 4.0</p>
+</body>
+</html>

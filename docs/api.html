@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CCN Calendar · API reference</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>body{font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;color:#17202b;max-width:900px;margin:0 auto;padding:24px 20px 60px}
+  h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif}h2{border-bottom:3px solid #fa8f2b;padding-bottom:4px;margin-top:2em}
+  img{max-width:100%;border:1px solid #e1e4ea;border-radius:10px}table{border-collapse:collapse}td,th{border:1px solid #e1e4ea;padding:4px 8px;vertical-align:top}
+  code{background:#f6f7f9;padding:1px 4px;border-radius:4px}pre{background:#f6f7f9;padding:10px;border-radius:8px;overflow:auto}a{color:#a35206}
+  .brand{display:flex;gap:10px;align-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:700}.brand b{background:#fa8f2b;border-radius:8px;padding:6px 7px;font-size:13px}.brand span em{font-style:normal;color:#a35206}
+  @font-face{font-family:"IBM Plex Sans";src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2)}@font-face{font-family:"IBM Plex Sans";font-weight:600;src:url(../fonts/ibm-plex-sans-latin-600-normal.woff2)}
+  @font-face{font-family:"Bricolage Grotesque";font-weight:700;src:url(../fonts/bricolage-grotesque-latin-700-normal.woff2)}
+  @media(max-width:600px){table img{min-width:70px}}</style>
+</head>
+<body>
+<div class="brand"><b>CCN</b><span>Computational <em>Classnotes</em></span></div>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#ccn-calendar-api-reference"
+id="toc-ccn-calendar-api-reference">CCN Calendar · API reference</a>
+<ul>
+<li><a href="#calling-the-kernel" id="toc-calling-the-kernel">1. Calling
+the kernel</a></li>
+<li><a href="#common-forms" id="toc-common-forms">2. Common
+forms</a></li>
+<li><a href="#errors" id="toc-errors">3. Errors</a></li>
+<li><a href="#system" id="toc-system">4. System</a></li>
+<li><a href="#accounts" id="toc-accounts">5. Accounts</a></li>
+<li><a href="#calendars" id="toc-calendars">6. Calendars</a></li>
+<li><a href="#events" id="toc-events">7. Events</a></li>
+<li><a href="#teams" id="toc-teams">8. Teams</a></li>
+<li><a href="#the-inbox" id="toc-the-inbox">9. The inbox</a></li>
+<li><a href="#free-and-busy" id="toc-free-and-busy">10. Free and
+busy</a></li>
+<li><a href="#icalendar" id="toc-icalendar">11. iCalendar</a></li>
+<li><a href="#storage-for-the-owner" id="toc-storage-for-the-owner">12.
+Storage, for the owner</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="ccn-calendar-api-reference">CCN Calendar · API reference</h1>
+<p><em>Release CAL 1.0a1 · CCNCalendarKernel · last updated 28 November
+2026, 15:00 UTC</em></p>
+<p>By Dara O Shayda and Hikari Noor Hoshino (星野ヌール) AI System
+Programming Laboratory</p>
+<p>Every internal operation of CCN Calendar runs in one Wolfram Cloud
+API, <strong>CCNCalendarKernel</strong>, released from
+<code>kernel/ff_ccncalendarkernel.nb</code>. The page and any other
+client call it in the same way. This document describes every call.</p>
+<h2 id="calling-the-kernel">1. Calling the kernel</h2>
+<ol type="1">
+<li><p><strong>Address:</strong>
+<code>https://www.wolframcloud.com/obj/ccn2/CCNCalendarKernel</code></p></li>
+<li><p><strong>Method:</strong> <code>POST</code>, with a form body
+(<code>application/x-www-form-urlencoded</code>). No preflight is needed
+from a browser.</p></li>
+<li><p><strong>Fields:</strong> 3.1. <code>op</code>: the operation, for
+example <code>event.create</code>. 3.2. <code>token</code>: the session
+token from <code>account.register</code> or <code>account.login</code>;
+empty for the public operations. 3.3. <code>payload_b64</code>: the
+operation’s arguments as a JSON object, UTF-8, Base64-encoded. In its
+place, <code>payload</code> may carry the plain JSON;
+<code>payload_b64</code> wins when both are sent.</p></li>
+<li><p><strong>One exception:</strong>
+<code>GET ?op=ics.feed&amp;link=&lt;link token&gt;</code> returns an
+iCalendar feed (<code>text/calendar</code>), for other calendar
+applications to subscribe to.</p></li>
+<li><p><strong>Every answer is JSON, with HTTP status 200:</strong> 5.1.
+Success:
+<code>{"ok": true, "op": "…", "data": …, "kernel": "CCNCalendarKernel CAL 1.0a1 · …", "time": "2026-11-28T15:00:00Z"}</code>.
+5.2. Refusal:
+<code>{"ok": false, "op": "…", "error": {"code": "…", "message": "…"}, "status": 404, "kernel": "…", "time": "…"}</code>.
+<code>status</code> is the HTTP status the refusal would have had;
+<code>message</code> is in plain English for showing to a
+person.</p></li>
+<li><p><strong>Examples:</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-X</span> POST https://www.wolframcloud.com/obj/ccn2/CCNCalendarKernel <span class="at">-d</span> op=ping</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-X</span> POST https://www.wolframcloud.com/obj/ccn2/CCNCalendarKernel <span class="dt">\</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">-d</span> op=account.login <span class="at">--data-urlencode</span> <span class="st">&#39;payload={&quot;email&quot;:&quot;you@example.org&quot;,&quot;password&quot;:&quot;…&quot;}&#39;</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> b64 <span class="op">=</span> s <span class="kw">=&gt;</span> <span class="fu">btoa</span>(<span class="bu">String</span><span class="op">.</span><span class="fu">fromCharCode</span>(<span class="op">...</span><span class="kw">new</span> <span class="fu">TextEncoder</span>()<span class="op">.</span><span class="fu">encode</span>(s)))<span class="op">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> body <span class="op">=</span> <span class="kw">new</span> <span class="fu">URLSearchParams</span>({ <span class="dt">op</span><span class="op">:</span> <span class="st">&#39;event.list&#39;</span><span class="op">,</span> token<span class="op">,</span> <span class="dt">payload_b64</span><span class="op">:</span> <span class="fu">b64</span>(<span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>({ <span class="dt">from</span><span class="op">:</span> <span class="st">&#39;2026-12-01T00:00:00Z&#39;</span><span class="op">,</span> <span class="dt">to</span><span class="op">:</span> <span class="st">&#39;2026-12-08T00:00:00Z&#39;</span> })) })<span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> answer <span class="op">=</span> <span class="cf">await</span> (<span class="cf">await</span> <span class="fu">fetch</span>(KERNEL<span class="op">,</span> { <span class="dt">method</span><span class="op">:</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span> body }))<span class="op">.</span><span class="fu">json</span>()<span class="op">;</span></span></code></pre></div>
+<pre class="wolfram"><code>URLExecute[HTTPRequest[&quot;https://www.wolframcloud.com/obj/ccn2/CCNCalendarKernel&quot;,
+  &lt;|&quot;Method&quot; -&gt; &quot;POST&quot;, &quot;Body&quot; -&gt; {&quot;op&quot; -&gt; &quot;ping&quot;}|&gt;], &quot;RawJSON&quot;]</code></pre></li>
+</ol>
+<h2 id="common-forms">2. Common forms</h2>
+<ol type="1">
+<li><p><strong>Times.</strong> 1.1. <em>Local times</em> of events are
+wall-clock strings with an IANA zone beside them:
+<code>"2026-12-02T11:00"</code> with
+<code>"timezone": "Europe/Dublin"</code>; all-day events use dates,
+<code>"2026-12-02"</code>, and their <code>end</code> is the day
+<em>after</em> the last day (as in iCalendar). 1.2. <em>Instants</em>
+(<code>from</code>, <code>to</code>, <code>since</code>) are ISO 8601 in
+UTC: <code>"2026-12-01T00:00:00Z"</code>; the <code>Z</code> and the
+seconds may be left out. 1.3. <code>freebusy.query</code> answers in
+Unix seconds.</p></li>
+<li><p><strong>The event object</strong> (as stored and returned):</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string</td>
+<td><code>ev…</code>, set by the kernel</td>
+</tr>
+<tr class="even">
+<td><code>title</code></td>
+<td>string ≤ 300</td>
+<td><code>"(No title)"</code> when empty</td>
+</tr>
+<tr class="odd">
+<td><code>start</code>, <code>end</code></td>
+<td>local time</td>
+<td>see 2.1; <code>end</code> defaults to one hour (one day) after
+<code>start</code></td>
+</tr>
+<tr class="even">
+<td><code>allDay</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>timezone</code></td>
+<td>IANA zone</td>
+<td>defaults to the calendar’s</td>
+</tr>
+<tr class="even">
+<td><code>rrule</code></td>
+<td>object or null</td>
+<td>the repeating rule, 2.3</td>
+</tr>
+<tr class="odd">
+<td><code>exdates</code></td>
+<td>list of local times</td>
+<td>occurrences left out (the date alone also matches)</td>
+</tr>
+<tr class="even">
+<td><code>recurringEventId</code>, <code>originalStart</code></td>
+<td>string or null</td>
+<td>set on a <em>changed occurrence</em>: the series it belongs to, and
+the occurrence it replaces</td>
+</tr>
+<tr class="odd">
+<td><code>description</code> ≤ 20 000, <code>location</code> ≤ 500,
+<code>url</code> ≤ 2000</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>colour</code></td>
+<td><code>"#rrggbb"</code> or <code>""</code></td>
+<td><code>""</code> uses the calendar’s colour</td>
+</tr>
+<tr class="odd">
+<td><code>status</code></td>
+<td><code>confirmed</code>, <code>tentative</code>,
+<code>cancelled</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>visibility</code></td>
+<td><code>default</code>, <code>private</code></td>
+<td>private events show as “Busy” to anyone below editor</td>
+</tr>
+<tr class="odd">
+<td><code>busy</code></td>
+<td>boolean</td>
+<td>counted in free/busy; defaults to true, false for all-day
+events</td>
+</tr>
+<tr class="even">
+<td><code>reminders</code></td>
+<td>list of minutes before the start, 0 to 40 320</td>
+<td>at most 10</td>
+</tr>
+<tr class="odd">
+<td><code>attendees</code></td>
+<td>list of <code>{email, name, status, optional, comment?}</code></td>
+<td><code>status</code>: <code>needsAction</code>,
+<code>accepted</code>, <code>declined</code>, <code>tentative</code>; at
+most 200</td>
+</tr>
+<tr class="even">
+<td><code>rev</code></td>
+<td>integer</td>
+<td>rises by one with each change</td>
+</tr>
+<tr class="odd">
+<td><code>created</code>, <code>updated</code></td>
+<td>ISO UTC</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>createdBy</code>, <code>updatedBy</code></td>
+<td>user id</td>
+<td></td>
+</tr>
+</tbody>
+</table></li>
+<li><p><strong>The repeating rule</strong> (a subset of RFC 5545
+RRULE):</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>freq</code></td>
+<td><code>DAILY</code>, <code>WEEKLY</code>, <code>MONTHLY</code>,
+<code>YEARLY</code></td>
+</tr>
+<tr class="even">
+<td><code>interval</code></td>
+<td>1 to 999 (every <em>n</em> days, weeks, …)</td>
+</tr>
+<tr class="odd">
+<td><code>byDay</code></td>
+<td>weekly: <code>["MO","WE"]</code>; monthly: <code>["2TU"]</code>
+(second Tuesday), <code>["-1FR"]</code> (last Friday)</td>
+</tr>
+<tr class="even">
+<td><code>byMonthDay</code></td>
+<td><code>[15]</code>, <code>[-1]</code> (the last day); a month without
+that day is skipped, as in RFC 5545</td>
+</tr>
+<tr class="odd">
+<td><code>byMonth</code></td>
+<td>yearly: <code>[3, 9]</code></td>
+</tr>
+<tr class="even">
+<td><code>count</code></td>
+<td>1 to 1000, or null</td>
+</tr>
+<tr class="odd">
+<td><code>until</code></td>
+<td>a date, <code>"YYYY-MM-DD"</code>, inclusive, or null</td>
+</tr>
+</tbody>
+</table>
+<p>3.1. The event’s own <code>start</code> is always the first
+occurrence. Expansion is limited to 2000 occurrences per event. The page
+(<code>js/recur.js</code>) and the kernel (<code>calRuleDays</code>,
+<code>calOccurrences</code>) apply the same rules, and the tests check
+both against the same cases.</p></li>
+<li><p><strong>Roles on a calendar,</strong> lowest first:
+<code>freebusy</code> (busy times only), <code>viewer</code> (all
+details, except private events), <code>editor</code> (create, change and
+delete events), <code>manager</code> (also sharing and subscription
+addresses), <code>owner</code>. Team members have the calendar’s
+<code>teamRole</code> (default <code>editor</code>); team owners and
+admins are managers of their team’s calendars.</p></li>
+<li><p><strong>Roles in a team:</strong> <code>owner</code> (one),
+<code>admin</code>, <code>member</code>.</p></li>
+<li><p><strong>The calendar object</strong> (as listed):
+<code>id</code>, <code>name</code>, <code>colour</code>,
+<code>description</code>, <code>timezone</code>, <code>owner</code>,
+<code>teamId</code>, <code>teamRole</code>, <code>role</code> (the
+caller’s), <code>archived</code>, <code>rev</code>,
+<code>eventCount</code>, <code>created</code>,
+<code>updated</code>.</p></li>
+</ol>
+<h2 id="errors">3. Errors</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><code>code</code></th>
+<th><code>status</code></th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>bad_op</code></td>
+<td>404</td>
+<td>the operation does not exist</td>
+</tr>
+<tr class="even">
+<td><code>bad_payload</code></td>
+<td>400</td>
+<td>the payload is not a JSON object, or not Base64</td>
+</tr>
+<tr class="odd">
+<td><code>too_large</code></td>
+<td>413</td>
+<td>the payload is over 2 000 000 characters</td>
+</tr>
+<tr class="even">
+<td><code>auth_required</code></td>
+<td>401</td>
+<td>the operation needs a token and none was sent</td>
+</tr>
+<tr class="odd">
+<td><code>auth_expired</code></td>
+<td>401</td>
+<td>the session has ended, was signed out, or the account was
+erased</td>
+</tr>
+<tr class="even">
+<td><code>bad_credentials</code></td>
+<td>401</td>
+<td>wrong email or password</td>
+</tr>
+<tr class="odd">
+<td><code>locked</code></td>
+<td>429</td>
+<td>ten failed sign-ins: locked for 15 minutes</td>
+</tr>
+<tr class="even">
+<td><code>registration_closed</code>, <code>bad_signup_code</code></td>
+<td>403</td>
+<td>registration is closed, or the code is wrong (2.1 of section 4)</td>
+</tr>
+<tr class="odd">
+<td><code>email_taken</code></td>
+<td>409</td>
+<td>an account with that email exists</td>
+</tr>
+<tr class="even">
+<td><code>weak_password</code></td>
+<td>400</td>
+<td>fewer than 10 or more than 200 characters</td>
+</tr>
+<tr class="odd">
+<td><code>bad_email</code>, <code>bad_field</code>,
+<code>bad_time</code>, <code>bad_timezone</code>,
+<code>bad_rrule</code></td>
+<td>400</td>
+<td>a field is missing or wrong; <code>message</code> says which</td>
+</tr>
+<tr class="even">
+<td><code>not_found</code></td>
+<td>404</td>
+<td>no such calendar, event, team, session or link, or one the caller
+may not see</td>
+</tr>
+<tr class="odd">
+<td><code>forbidden</code></td>
+<td>403</td>
+<td>the caller’s role does not allow it</td>
+</tr>
+<tr class="even">
+<td><code>conflict</code></td>
+<td>409</td>
+<td><code>event.update</code> with a <code>baseRev</code> that is no
+longer current; the answer also carries <code>current</code>, the event
+as it now is</td>
+</tr>
+<tr class="odd">
+<td><code>quota</code></td>
+<td>403</td>
+<td>a limit in section 4.2 is reached</td>
+</tr>
+</tbody>
+</table>
+<h2 id="system">4. System</h2>
+<h3 id="ping-public">4.1. <code>ping</code> (public)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> none.</li>
+<li><strong>Returns:</strong>
+<code>{kernel, release, time, storage, registration}</code>: which
+deployment is live, and whether its storage folder answers.</li>
+</ol>
+<h3 id="info-public">4.2. <code>info</code> (public)</h3>
+<ol type="1">
+<li><strong>Returns:</strong>
+<code>{release, version, registration, sessionDays, maxCalendarsPerUser, maxEventsPerCalendar, maxTeamsPerUser, maxMembersPerTeam, maxImport, maxOccurrences, appURL, kernelURL}</code>.</li>
+<li><strong>The limits, as released:</strong> sessions 30 days; 50
+calendars per user; 5000 events per calendar; 50 teams per user; 200
+members (with invitations) per team; 2000 events per import; 2000
+occurrences per event; 500 inbox items.</li>
+<li><strong><code>registration</code>:</strong> <code>open</code>
+(anyone may create an account), <code>code</code> (a sign-up code is
+needed, kept by the owner in <code>CCNCalendar/signupcode</code>), or
+<code>closed</code>.</li>
+</ol>
+<h3 id="ops.list-public">4.3. <code>ops.list</code> (public)</h3>
+<ol type="1">
+<li><strong>Returns:</strong> a list of <code>{op, auth, summary}</code>
+for every operation.</li>
+</ol>
+<h2 id="accounts">5. Accounts</h2>
+<h3 id="account.register-public">5.1. <code>account.register</code>
+(public)</h3>
+<ol type="1">
+<li><strong>Payload:</strong>
+<code>{email, password, name?, timezone?, signupCode?, device?}</code>.
+<code>password</code> 10 to 200 characters; <code>timezone</code> an
+IANA zone (default <code>UTC</code>); <code>device</code> a short label
+for the session list.</li>
+<li><strong>Returns:</strong> <code>{token, user, calendars}</code>: the
+session token (64 hexadecimal characters; keep it secret), the user, and
+the first calendar, “Personal”.</li>
+<li><strong>Also:</strong> invitations sent to this email before the
+account existed (team invitations, shared calendars) are moved into the
+new account’s inbox.</li>
+<li><strong>Refusals:</strong> <code>registration_closed</code>,
+<code>bad_signup_code</code>, <code>bad_email</code>,
+<code>weak_password</code>, <code>email_taken</code>.</li>
+</ol>
+<h3 id="account.login-public">5.2. <code>account.login</code>
+(public)</h3>
+<ol type="1">
+<li><strong>Payload:</strong>
+<code>{email, password, device?}</code>.</li>
+<li><strong>Returns:</strong> <code>{token, user}</code>.</li>
+<li><strong>Refusals:</strong> <code>bad_credentials</code>;
+<code>locked</code> after ten failures in a row.</li>
+</ol>
+<h3 id="account.logout">5.3. <code>account.logout</code></h3>
+<ol type="1">
+<li><strong>Returns:</strong> <code>{signedOut: true}</code>; the token
+stops working at once.</li>
+</ol>
+<h3 id="account.me">5.4. <code>account.me</code></h3>
+<ol type="1">
+<li><strong>Returns:</strong>
+<code>{id, email, name, timezone, settings, created, unread, teams}</code>.
+<code>settings</code> is whatever the page stored with
+<code>account.update</code>; <code>unread</code> counts unread inbox
+items.</li>
+</ol>
+<h3 id="account.update">5.5. <code>account.update</code></h3>
+<ol type="1">
+<li><strong>Payload:</strong> any of
+<code>{name, timezone, settings}</code>; <code>settings</code> an object
+under 20 000 characters of JSON.</li>
+<li><strong>Returns:</strong> the user.</li>
+</ol>
+<h3 id="account.password">5.6. <code>account.password</code></h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{password, newPassword}</code>.</li>
+<li><strong>Returns:</strong> <code>{changed: true}</code>. Every other
+session is ended.</li>
+</ol>
+<h3 id="account.sessions">5.7. <code>account.sessions</code></h3>
+<ol type="1">
+<li><strong>Returns:</strong> a list of
+<code>{id, label, created, expires, current}</code> (Unix seconds);
+<code>id</code> is the first 12 characters of the session’s hash, never
+the token.</li>
+</ol>
+<h3 id="account.revoke">5.8. <code>account.revoke</code></h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{sessionId}</code> (at least 8
+characters of an <code>id</code> from 5.7).</li>
+<li><strong>Returns:</strong> <code>{revoked: true}</code>.</li>
+</ol>
+<h3 id="account.export">5.9. <code>account.export</code></h3>
+<ol type="1">
+<li><strong>Returns:</strong>
+<code>{user, exported, release, calendars, teams, inbox}</code>: every
+calendar the user owns, with its events and members, the teams, and the
+inbox. For the rights of access and portability (GDPR Articles 15 and
+20). The password hash is never included.</li>
+</ol>
+<h3 id="account.erase">5.10. <code>account.erase</code></h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{password}</code>.</li>
+<li><strong>What it does:</strong> overwrites the user, the email index,
+every calendar the user owns (and its subscription links) and the inbox;
+ends every session; takes the user out of calendars shared with them and
+out of teams (a team the user owned passes to another member, or is
+emptied if none is left).</li>
+<li><strong>Nothing is deleted by the kernel.</strong> The paths of the
+emptied objects are added to <code>CCNCalendar/erasures</code> (paths
+only, no personal data), for the owner to remove with
+<code>DeleteFile</code>.</li>
+<li><strong>Returns:</strong> <code>{erased: true, objects}</code>.</li>
+</ol>
+<h2 id="calendars">6. Calendars</h2>
+<h3 id="calendar.list">6.1. <code>calendar.list</code></h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{includeArchived?}</code>.</li>
+<li><strong>Returns:</strong> the calendars the user can see (owned,
+shared with them, and their teams’), as in 2.6, without events.</li>
+</ol>
+<h3 id="calendar.create">6.2. <code>calendar.create</code></h3>
+<ol type="1">
+<li><strong>Payload:</strong>
+<code>{name, colour?, description?, timezone?, teamId?, teamRole?}</code>.
+With <code>teamId</code> the calendar belongs to the team (the caller
+must be its owner or an admin) and team members have
+<code>teamRole</code>.</li>
+<li><strong>Returns:</strong> the calendar.</li>
+</ol>
+<h3 id="calendar.update-manager">6.3. <code>calendar.update</code>
+(manager)</h3>
+<ol type="1">
+<li><strong>Payload:</strong>
+<code>{calendarId, name?, colour?, description?, timezone?, teamRole?}</code>.</li>
+<li><strong>Returns:</strong> the calendar.</li>
+</ol>
+<h3 id="calendar.archive-manager">6.4. <code>calendar.archive</code>
+(manager)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{calendarId, archived?}</code>
+(default true; false restores).</li>
+<li><strong>Returns:</strong> the calendar. Archived calendars disappear
+from lists, searches, free/busy and feeds; nothing is deleted.</li>
+</ol>
+<h3 id="calendar.members-viewer">6.5. <code>calendar.members</code>
+(viewer)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{calendarId}</code>.</li>
+<li><strong>Returns:</strong>
+<code>{owner, members, pending, teamId, teamRole}</code>;
+<code>members</code> are <code>{userId, role, name, email}</code>;
+<code>pending</code> (managers only) are invitations to addresses
+without an account.</li>
+</ol>
+<h3 id="calendar.share-manager">6.6. <code>calendar.share</code>
+(manager)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{calendarId, email, role}</code>;
+<code>role</code> is <code>freebusy</code>, <code>viewer</code>,
+<code>editor</code> or <code>manager</code>.</li>
+<li><strong>What it does:</strong> an existing account gets access at
+once and an inbox notice; an address without an account gets access when
+it registers.</li>
+<li><strong>Returns:</strong>
+<code>{shared: true, accountExists, role}</code>.</li>
+</ol>
+<h3 id="calendar.unshare-manager">6.7. <code>calendar.unshare</code>
+(manager)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{calendarId, userId}</code> or
+<code>{calendarId, email}</code>.</li>
+<li><strong>Returns:</strong> <code>{unshared: true}</code>. The owner
+cannot be removed.</li>
+</ol>
+<h3 id="calendar.leave">6.8. <code>calendar.leave</code></h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{calendarId}</code>: a calendar
+shared with the caller.</li>
+<li><strong>Returns:</strong> <code>{left: true}</code>.</li>
+</ol>
+<h3 id="calendar.link.create-manager">6.9.
+<code>calendar.link.create</code> (manager)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{calendarId, scope}</code>;
+<code>scope</code> is <code>full</code> (private events still show as
+“Busy”) or <code>busy</code> (every event as “Busy”).</li>
+<li><strong>Returns:</strong> <code>{linkId, scope, url}</code>. The
+<code>url</code> holds a secret token and is returned only this once;
+the kernel keeps only its hash.</li>
+</ol>
+<h3 id="calendar.link.list-manager">6.10.
+<code>calendar.link.list</code> (manager)</h3>
+<ol type="1">
+<li><strong>Returns:</strong> a list of
+<code>{linkId, scope, created}</code>.</li>
+</ol>
+<h3 id="calendar.link.revoke-manager">6.11.
+<code>calendar.link.revoke</code> (manager)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{calendarId, linkId}</code>.</li>
+<li><strong>Returns:</strong> <code>{revoked: true}</code>; the address
+answers 404 from then on.</li>
+</ol>
+<h2 id="events">7. Events</h2>
+<h3 id="event.list">7.1. <code>event.list</code></h3>
+<ol type="1">
+<li><strong>Payload:</strong>
+<code>{calendarIds?, from?, to?, since?}</code>. 1.1.
+<code>calendarIds</code>: the calendars to read; all the user’s
+calendars when left out. 1.2. <code>from</code>, <code>to</code> (ISO
+UTC): only events that may have an occurrence in the range; repeating
+events are returned whole (the series, not its occurrences), for the
+client to expand. 1.3. <code>since</code> (ISO UTC): only events changed
+after that time, and the ids of events deleted after it; this is how the
+page synchronises.</li>
+<li><strong>Returns:</strong>
+<code>{calendars: {&lt;calendarId&gt;: {rev, role, events, deleted}}, invited, time}</code>.
+<code>invited</code> holds events of other people’s calendars to which
+the user is a guest, each with <code>calendarId</code> and
+<code>calendarName</code>. Calendars the user cannot see are left out
+silently.</li>
+</ol>
+<h3 id="event.get-freebusy">7.2. <code>event.get</code> (freebusy)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{calendarId, eventId}</code>.</li>
+<li><strong>Returns:</strong> the event (reduced to its times and “Busy”
+for the <code>freebusy</code> role and for private events).</li>
+</ol>
+<h3 id="event.create-editor">7.3. <code>event.create</code>
+(editor)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{calendarId, event}</code>,
+<code>event</code> as in 2.2 without the fields the kernel sets.</li>
+<li><strong>Returns:</strong> the stored event, with <code>id</code> and
+<code>rev: 1</code>.</li>
+<li><strong>Also:</strong> each guest with an account receives an
+<code>event.invite</code> in their inbox, and the event appears in their
+<code>invited</code> list.</li>
+<li><strong>A changed occurrence</strong> of a repeating event is
+created as an event with <code>recurringEventId</code> (the series’ id)
+and <code>originalStart</code> (the occurrence’s local start); it then
+replaces that occurrence.</li>
+</ol>
+<h3 id="event.update-editor">7.4. <code>event.update</code>
+(editor)</h3>
+<ol type="1">
+<li><strong>Payload:</strong>
+<code>{calendarId, eventId, event, baseRev?}</code>; <code>event</code>
+holds only the fields to change.</li>
+<li><strong>Returns:</strong> the event. With <code>baseRev</code>, a
+change over someone else’s newer change is refused with
+<code>conflict</code> and the current event.</li>
+<li><strong>New guests</strong> receive an invitation, as in 7.3.</li>
+</ol>
+<h3 id="event.delete-editor">7.5. <code>event.delete</code>
+(editor)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{calendarId, eventId}</code>.</li>
+<li><strong>Returns:</strong> <code>{deleted: [ids]}</code>: the event
+and its changed occurrences. The kernel keeps only the ids and times of
+deletion, for synchronising.</li>
+<li><strong>One occurrence</strong> of a series is removed by adding it
+to the series’ <code>exdates</code> with <code>event.update</code>;
+<strong>this and the following</strong> by setting the rule’s
+<code>until</code> to the day before.</li>
+</ol>
+<h3 id="event.move-editor-on-both">7.6. <code>event.move</code> (editor
+on both)</h3>
+<ol type="1">
+<li><strong>Payload:</strong>
+<code>{calendarId, eventId, toCalendarId}</code>.</li>
+<li><strong>Returns:</strong> the event; its changed occurrences move
+with it.</li>
+</ol>
+<h3 id="event.respond-a-guest">7.7. <code>event.respond</code> (a
+guest)</h3>
+<ol type="1">
+<li><strong>Payload:</strong>
+<code>{calendarId, eventId, status, comment?}</code>;
+<code>status</code> is <code>accepted</code>, <code>declined</code> or
+<code>tentative</code>. The caller must be among the event’s
+<code>attendees</code> (by email); no role on the calendar is
+needed.</li>
+<li><strong>Returns:</strong> <code>{status}</code>. The calendar’s
+owner receives an <code>event.response</code> in their inbox.</li>
+</ol>
+<h3 id="event.search-viewer">7.8. <code>event.search</code>
+(viewer)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{q}</code>, at least two
+characters.</li>
+<li><strong>Returns:</strong> up to 200 events, newest first, whose
+title, description or location contains <code>q</code> (any case), each
+with <code>calendarId</code>. Private events of others are not
+searched.</li>
+</ol>
+<h3 id="event.import-editor">7.9. <code>event.import</code>
+(editor)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{calendarId, events}</code>: up to
+2000 events in the form of 2.2, each with an optional <code>uid</code>;
+a changed occurrence carries <code>recurringUid</code> (its series’
+<code>uid</code>) and <code>originalStart</code>.</li>
+<li><strong>Returns:</strong> <code>{imported, skipped}</code>. Events
+that fail the checks are skipped, not refused as a whole. The page reads
+<code>.ics</code> files (<code>js/ics.js</code>) and sends them in
+batches of 500.</li>
+</ol>
+<h2 id="teams">8. Teams</h2>
+<h3 id="team.create">8.1. <code>team.create</code></h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{name, description?}</code>.</li>
+<li><strong>Returns:</strong> the team view:
+<code>{id, name, description, owner, role, members, calendars, pending, created}</code>;
+<code>members</code> are <code>{userId, role, name, email}</code>.</li>
+</ol>
+<h3 id="team.list">8.2. <code>team.list</code></h3>
+<ol type="1">
+<li><strong>Returns:</strong> the views of the user’s teams.</li>
+</ol>
+<h3 id="team.get-member">8.3. <code>team.get</code> (member)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{teamId}</code>.</li>
+<li><strong>Returns:</strong> the team view; <code>pending</code>
+invitations are shown to owners and admins only.</li>
+</ol>
+<h3 id="team.update-owner-admin">8.4. <code>team.update</code> (owner,
+admin)</h3>
+<ol type="1">
+<li><strong>Payload:</strong>
+<code>{teamId, name?, description?}</code>.</li>
+</ol>
+<h3 id="team.invite-owner-admin">8.5. <code>team.invite</code> (owner,
+admin)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{teamId, email, role?}</code>;
+<code>role</code> is <code>member</code> (default) or
+<code>admin</code>.</li>
+<li><strong>Returns:</strong>
+<code>{invited: true, accountExists}</code>. The invitation goes to the
+person’s inbox, or waits for their registration.</li>
+</ol>
+<h3 id="team.accept-and-8.7.-team.decline">8.6. <code>team.accept</code>
+and 8.7. <code>team.decline</code></h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{teamId}</code>. Accepting needs a
+pending invitation for the caller’s email; it returns the team
+view.</li>
+</ol>
+<h3 id="team.remove-owner-admin">8.8. <code>team.remove</code> (owner,
+admin)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{teamId, userId}</code> to remove a
+member, or <code>{teamId, email}</code> to withdraw an invitation. Only
+the owner removes an admin; nobody removes the owner.</li>
+</ol>
+<h3 id="team.role-owner">8.9. <code>team.role</code> (owner)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{teamId, userId, role}</code>;
+<code>role</code> is <code>member</code>, <code>admin</code> or
+<code>owner</code> (handing ownership over; the old owner becomes an
+admin).</li>
+</ol>
+<h3 id="team.leave-member">8.10. <code>team.leave</code> (member)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{teamId}</code>. An owner with other
+members first hands ownership over.</li>
+</ol>
+<h2 id="the-inbox">9. The inbox</h2>
+<h3 id="inbox.list">9.1. <code>inbox.list</code></h3>
+<ol type="1">
+<li><strong>Returns:</strong> the items, newest first. Every item has
+<code>id</code>, <code>type</code>, <code>created</code>,
+<code>read</code>, and usually <code>from: {name, email}</code>.</li>
+<li><strong>Types:</strong> <code>team.invite</code>
+(<code>teamId</code>, <code>teamName</code>, <code>role</code>);
+<code>calendar.shared</code> and <code>calendar.share</code>
+(<code>calendarId</code>, <code>calendarName</code>, <code>role</code>);
+<code>event.invite</code> (<code>calendarId</code>,
+<code>eventId</code>, <code>title</code>, <code>start</code>,
+<code>end</code>, <code>timezone</code>, <code>allDay</code>);
+<code>event.response</code> (<code>calendarId</code>,
+<code>eventId</code>, <code>title</code>, <code>status</code>).</li>
+</ol>
+<h3 id="inbox.read">9.2. <code>inbox.read</code></h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{itemIds?}</code>; all items when
+left out.</li>
+<li><strong>Returns:</strong> <code>{unread}</code>.</li>
+</ol>
+<h3 id="inbox.dismiss">9.3. <code>inbox.dismiss</code></h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{itemId}</code>. Removes the item
+from the list.</li>
+</ol>
+<h2 id="free-and-busy">10. Free and busy</h2>
+<h3 id="freebusy.query">10.1. <code>freebusy.query</code></h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{emails, from, to}</code>: up to 50
+addresses; a range of at most 62 days (ISO UTC).</li>
+<li><strong>Returns:</strong>
+<code>{from, to, people: {&lt;email&gt;: {status, busy?}}}</code>.
+<code>status</code> is <code>ok</code> (with <code>busy</code>, a list
+of merged <code>[start, end]</code> in Unix seconds),
+<code>unknown</code> (no account) or <code>not_shared</code> (the person
+shares no team with the caller). Only events marked busy, not cancelled,
+in calendars the person owns and has not archived, count; no titles are
+given.</li>
+</ol>
+<h2 id="icalendar">11. iCalendar</h2>
+<h3 id="ics.export-any-role">11.1. <code>ics.export</code> (any
+role)</h3>
+<ol type="1">
+<li><strong>Payload:</strong> <code>{calendarId}</code>.</li>
+<li><strong>Returns:</strong> <code>{filename, ics}</code>: RFC 5545
+text, with <code>TZID</code> parameters naming IANA zones,
+<code>RRULE</code>, <code>EXDATE</code>, <code>RECURRENCE-ID</code> for
+changed occurrences, <code>TRANSP</code> and <code>CLASS</code>. For the
+<code>freebusy</code> role every event is “Busy”.</li>
+</ol>
+<h3 id="ics.feed-public-get">11.2. <code>ics.feed</code> (public,
+GET)</h3>
+<ol type="1">
+<li><strong>Call:</strong>
+<code>GET https://www.wolframcloud.com/obj/ccn2/CCNCalendarKernel?op=ics.feed&amp;link=&lt;token&gt;</code>,
+the address from 6.9.</li>
+<li><strong>Returns:</strong> <code>text/calendar</code>, as 11.1, for
+the link’s scope; <code>404</code> for a link switched off or a calendar
+archived.</li>
+</ol>
+<h2 id="storage-for-the-owner">12. Storage, for the owner</h2>
+<ol type="1">
+<li><p><strong>All objects are private,</strong> under
+<code>CCNCalendar/</code> in the owner’s Wolfram Cloud; only the API
+itself is public.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Path</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CCNCalendar/config</code></td>
+<td>optional settings that override the released ones, for example
+<code>&lt;|"registration" -&gt; "code"|&gt;</code></td>
+</tr>
+<tr class="even">
+<td><code>CCNCalendar/signupcode</code></td>
+<td>the sign-up code, when registration is <code>code</code></td>
+</tr>
+<tr class="odd">
+<td><code>CCNCalendar/users/&lt;userId&gt;</code></td>
+<td>the account, with its password hash
+(<code>GenerateDerivedKey</code>, scrypt), calendars, teams, invitations
+and sessions’ hashes</td>
+</tr>
+<tr class="even">
+<td><code>CCNCalendar/emails/&lt;sha256 of email&gt;</code></td>
+<td>the email index</td>
+</tr>
+<tr class="odd">
+<td><code>CCNCalendar/sessions/&lt;sha256 of token&gt;</code></td>
+<td>one session</td>
+</tr>
+<tr class="even">
+<td><code>CCNCalendar/calendars/&lt;calendarId&gt;</code></td>
+<td>a calendar with all its events, members, links and deletion
+records</td>
+</tr>
+<tr class="odd">
+<td><code>CCNCalendar/teams/&lt;teamId&gt;</code></td>
+<td>a team</td>
+</tr>
+<tr class="even">
+<td><code>CCNCalendar/inbox/&lt;userId&gt;</code></td>
+<td>a user’s inbox</td>
+</tr>
+<tr class="odd">
+<td><code>CCNCalendar/pending/&lt;sha256 of email&gt;</code></td>
+<td>invitations for an address without an account</td>
+</tr>
+<tr class="even">
+<td><code>CCNCalendar/links/&lt;sha256 of token&gt;</code></td>
+<td>a subscription address</td>
+</tr>
+<tr class="odd">
+<td><code>CCNCalendar/erasures</code></td>
+<td>the list of emptied objects, for the owner to remove</td>
+</tr>
+</tbody>
+</table></li>
+<li><p><strong>Concurrency.</strong> Each calendar is one object, read,
+changed and written back by each call. Two changes to the <em>same
+calendar</em> within the same fraction of a second can overwrite each
+other; <code>baseRev</code> protects a single event from being changed
+over a newer version. A per-event store is noted for a later
+release.</p></li>
+<li><p><strong>No deletions.</strong> The kernel contains no
+<code>DeleteFile</code>, <code>DeleteObject</code> or
+<code>DeleteDirectory</code>; the tests check this.</p></li>
+</ol>
+<hr />
+<p>© Computational Classnotes · CC BY-NC-SA 4.0</p>
+</body>
+</html>

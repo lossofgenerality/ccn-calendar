@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- CCN Calendar · © Computational Classnotes · CC BY-NC-SA 4.0 -->
+<rect width="512" height="512" rx="112" fill="#fa8f2b"/>
+<rect x="96" y="112" width="320" height="300" rx="40" fill="#ffffff"/>
+<path d="M96 152a40 40 0 0 1 40-40h240a40 40 0 0 1 40 40v44H96z" fill="#17202b"/>
+<rect x="166" y="84" width="26" height="64" rx="13" fill="#17202b"/><rect x="320" y="84" width="26" height="64" rx="13" fill="#17202b"/>
+<text x="256" y="183" text-anchor="middle" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-weight="700" font-size="56" letter-spacing="-2" fill="#fa8f2b">CCN</text>
+<g fill="#17202b"><circle cx="160" cy="250" r="16"/><circle cx="224" cy="250" r="16"/><circle cx="288" cy="250" r="16"/><circle cx="352" cy="250" r="16"/>
+<circle cx="160" cy="310" r="16"/><circle cx="224" cy="310" r="16"/><circle cx="352" cy="310" r="16"/>
+<circle cx="160" cy="368" r="16"/><circle cx="224" cy="368" r="16"/><circle cx="288" cy="368" r="16"/></g>
+<circle cx="288" cy="310" r="26" fill="#fa8f2b"/>
+</svg>

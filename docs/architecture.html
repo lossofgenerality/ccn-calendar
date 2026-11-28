@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CCN Calendar · Architecture and decisions</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;color:#17202b;max-width:900px;margin:0 auto;padding:24px 20px 60px}
+  h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif}h2{border-bottom:3px solid #fa8f2b;padding-bottom:4px;margin-top:2em}
+  img{max-width:100%;border:1px solid #e1e4ea;border-radius:10px}table{border-collapse:collapse}td,th{border:1px solid #e1e4ea;padding:4px 8px;vertical-align:top}
+  code{background:#f6f7f9;padding:1px 4px;border-radius:4px}pre{background:#f6f7f9;padding:10px;border-radius:8px;overflow:auto}a{color:#a35206}
+  .brand{display:flex;gap:10px;align-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:700}.brand b{background:#fa8f2b;border-radius:8px;padding:6px 7px;font-size:13px}.brand span em{font-style:normal;color:#a35206}
+  @font-face{font-family:"IBM Plex Sans";src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2)}@font-face{font-family:"IBM Plex Sans";font-weight:600;src:url(../fonts/ibm-plex-sans-latin-600-normal.woff2)}
+  @font-face{font-family:"Bricolage Grotesque";font-weight:700;src:url(../fonts/bricolage-grotesque-latin-700-normal.woff2)}
+  @media(max-width:600px){table img{min-width:70px}}</style>
+</head>
+<body>
+<div class="brand"><b>CCN</b><span>Computational <em>Classnotes</em></span></div>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#ccn-calendar-architecture-and-decisions"
+id="toc-ccn-calendar-architecture-and-decisions">CCN Calendar ·
+Architecture and decisions</a>
+<ul>
+<li><a href="#outline" id="toc-outline">1. Outline</a></li>
+<li><a href="#decisions" id="toc-decisions">2. Decisions</a></li>
+<li><a href="#features-in-this-release"
+id="toc-features-in-this-release">3. Features in this release</a></li>
+<li><a href="#noted-for-later-releases"
+id="toc-noted-for-later-releases">4. Noted for later releases</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="ccn-calendar-architecture-and-decisions">CCN Calendar ·
+Architecture and decisions</h1>
+<p><em>Release CAL 1.0a1 · last updated 28 November 2026, 15:00
+UTC</em></p>
+<p>By Dara O Shayda and Hikari Noor Hoshino (星野ヌール) AI System
+Programming Laboratory</p>
+<h2 id="outline">1. Outline</h2>
+<pre><code> Browser or installed app (PWA)                              Wolfram Cloud (ccn2)
+ ┌──────────────────────────────────────┐   POST op + token   ┌───────────────────────────────┐
+ │ index.html · js/app.js (state, sync) │ ──────────────────► │ CCNCalendarKernel (APIFunction)│
+ │ js/views.js   day/3 days/week/month/ │   JSON answers      │  accounts · sessions · roles   │
+ │               year/agenda, dragging  │ ◄────────────────── │  calendars · events · rules    │
+ │ js/dialogs.js editor, sharing, teams │                     │  teams · inbox · free/busy     │
+ │ js/recur.js   zones and recurrence   │   GET ics.feed      │  iCalendar export and feeds    │
+ │ js/ics.js     .ics in and out        │ ◄── other calendar  │                               │
+ │ js/api.js     Cloud / Device back end│     applications    │  private objects CCNCalendar/… │
+ │ IndexedDB     cache · outbox · device│                     └───────────────────────────────┘
+ │ sw.js         offline · notifications│
+ └──────────────────────────────────────┘</code></pre>
+<ol type="1">
+<li><strong>All internal operations run in the Wolfram Cloud,</strong>
+as the project requires: the page holds only a cache, the outbox of
+offline changes, and (by choice of the user) calendars kept on the
+device alone.</li>
+<li><strong>One interface for two back ends</strong>
+(<code>js/api.js</code>): <code>CloudBackend</code> posts each operation
+to the kernel; <code>DeviceBackend</code> answers the subset that makes
+sense without an account, in the same form, so the interface code does
+not distinguish them.</li>
+</ol>
+<h2 id="decisions">2. Decisions</h2>
+<ol type="1">
+<li><strong>Mobile builds: an installable web app (PWA), not separate
+native builds, for this release.</strong> 1.1. It installs from the
+browser on Android, iPhone and iPad, Windows, macOS, Linux and ChromeOS,
+opens in its own window, works offline and shows notifications; one code
+base serves every device, and every release reaches every device at
+once. 1.2. Native store builds (for example by wrapping the same page
+with Capacitor, or as a Trusted Web Activity for Google Play) would add
+store accounts, signing keys, review and fees, for little that the PWA
+cannot already do here. They remain possible later without changing the
+page. 1.3. <strong>What a PWA cannot yet do well:</strong> reminders
+when the app has been fully closed. That needs Web Push (a push service
+and signed messages), noted for a later release (section 4).</li>
+<li><strong>No build step and no framework.</strong> Plain ES modules,
+about 2300 lines, self-hosted fonts (IBM Plex Sans, Bricolage Grotesque,
+under the SIL Open Font License, in <code>fonts/</code>). Nothing is
+loaded from a third party, which also keeps the page clear of the GDPR
+concerns of remote fonts and scripts.</li>
+<li><strong>Time.</strong> Events keep wall-clock times with an IANA
+zone; instants are computed from them. Repeating events therefore keep
+their local time through summer-time changes. The page and the kernel
+apply the same rule engine and are tested on the same cases.</li>
+<li><strong>Repeating events</strong> follow RFC 5545: a series,
+left-out occurrences (<code>exdates</code>), and changed occurrences
+(separate events with <code>recurringEventId</code> and
+<code>originalStart</code>). “This and following” splits a series in
+two.</li>
+<li><strong>Storage.</strong> One private object per calendar holds its
+events; a change reads, alters and writes it back. Simple and quick for
+calendars of thousands of events; the limit is concurrent writes to the
+same calendar (section 4).</li>
+<li><strong>Security.</strong> 6.1. Passwords:
+<code>GenerateDerivedKey</code> (scrypt) in the kernel; never stored or
+logged in clear. 6.2. Sessions: 256-bit random tokens; the kernel keeps
+only their SHA-256; 30 days; listable and revocable; a password change
+ends the others; ten failed sign-ins lock the account for 15 minutes.
+6.3. Subscription links: 256-bit tokens, hashed, revocable. 6.4. Every
+operation checks the caller’s role on the calendar or team; a calendar
+the caller may not see answers “not found”. 6.5. The page: a strict
+Content-Security-Policy, no inline scripts, all text escaped before
+display, <code>no-referrer</code>.</li>
+<li><strong>Deletion.</strong> The kernel never deletes a cloud object
+(owner’s first regulation for the Cloud): it overwrites, and lists
+emptied objects in <code>CCNCalendar/erasures</code> for the owner.</li>
+<li><strong>Synchronisation.</strong> The page loads every event of a
+calendar once, then asks only for changes (<code>event.list</code> with
+<code>since</code>), every minute while visible and whenever it regains
+focus or the connection. Deletions travel as tombstones.</li>
+<li><strong>Offline.</strong> The service worker caches the page
+(network first, so that a new release is seen at once). Changes made
+offline wait in an outbox in IndexedDB and are sent in order; a conflict
+keeps the other person’s version and says so.</li>
+</ol>
+<h2 id="features-in-this-release">3. Features in this release</h2>
+<ol type="1">
+<li><strong>Views:</strong> day, 3 days, week (with or without
+weekends), month, year, agenda; mini month; ISO week numbers; working
+hours; the present-time line.</li>
+<li><strong>Events:</strong> all-day and multi-day; time zones per
+event; repeating (daily, weekly on days, monthly by day or by nth
+weekday, yearly; interval; until or count; left-out and changed
+occurrences; this / this and following / all); location, description
+with links; colour; status; busy or free; private; several reminders;
+guests with answers.</li>
+<li><strong>Interaction:</strong> drag to create, move and resize; drag
+between days in the month view; undo of deletions; search; keyboard
+shortcuts; print; dark theme; date languages; 12- or 24-hour clocks;
+week start.</li>
+<li><strong>Calendars:</strong> several per person, colours, show or
+hide, archive and restore; sharing by email at four levels; subscription
+addresses (full or busy only); iCalendar import and export.</li>
+<li><strong>Teams:</strong> owners, admins, members; invitations; team
+calendars with a chosen member role; finding a time across members.</li>
+<li><strong>Inbox:</strong> event and team invitations, shared
+calendars, answers.</li>
+<li><strong>Accounts:</strong> registration (open, by code, or closed),
+sign-in, sessions, password change, data export, erasure; use without an
+account on one device, and moving those calendars to an account.</li>
+<li><strong>Installable</strong> on every platform; works offline;
+reminders as notifications.</li>
+</ol>
+<h2 id="noted-for-later-releases">4. Noted for later releases</h2>
+<ol type="1">
+<li><strong>Web Push</strong> for reminders when the app is closed, and
+email for invitations to people without an account (both need an outside
+service, which first needs its own entry in Rules and laws).</li>
+<li><strong>A per-event store,</strong> or write locks, so that
+simultaneous changes to one calendar cannot overwrite each other.</li>
+<li><strong>CalDAV,</strong> so that other calendar applications can
+write as well as read.</li>
+<li><strong>Resource calendars</strong> (rooms, equipment) with booking
+rules; working-location and out-of-office events; appointment
+pages.</li>
+<li><strong>Translations</strong> of the interface itself (dates are
+already shown in the chosen language).</li>
+<li><strong>Two-factor sign-in and passkeys.</strong></li>
+</ol>
+<hr />
+<p>© Computational Classnotes · CC BY-NC-SA 4.0</p>
+</body>
+</html>
